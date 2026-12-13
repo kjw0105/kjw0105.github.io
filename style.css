@@ -561,6 +561,7 @@ body { font-size: 1.04rem; }
 .work-item small, .work-meta dd { font-size: .82rem; }
 .project-section p, .about-editorial-copy p, .experience-row p { color: var(--muted); }
 .project-section p { font-size: 1rem; line-height: 1.72; }
+.project-section code { overflow-wrap: anywhere; }
 .site-footer { margin-top: 0; padding: 26px 0; background: var(--bg); }
 .site-footer > .container { display: flex; justify-content: space-between; align-items: center; gap: 18px; color: var(--muted); font-size: .82rem; }
 .site-footer > .container > div { display: flex; flex-wrap: wrap; gap: 20px; }
