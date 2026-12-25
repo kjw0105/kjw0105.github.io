@@ -7,7 +7,7 @@
   <meta name="description" content="공작기계의 진동 신호로 정상과 불량을 구분하고, 불량을 놓치는 비율과 오탐을 함께 살폈습니다.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css?v=20261226">
+  <link rel="stylesheet" href="/style.css?v=20261226b">
   <script defer src="/script.js?v=20261226"></script>
 </head>
 <body class="case">
@@ -25,38 +25,38 @@
   <main id="main" tabindex="-1">
     <header class="page-hero"><div class="container">
       <a href="/projects/" class="back">← 전체 프로젝트</a>
-      <p class="kicker">제조 데이터 분석 · 2026.09</p>
-      <h1>공작기계 진동 분석</h1><p class="lead">공작기계의 진동 신호로 정상과 불량을 구분하고, 불량을 놓치는 비율과 오탐을 함께 살폈습니다.</p>
-      <div class="finding"><h2><mark>평균 불량 검출 재현율 91.5%</mark></h2><p>XGBoost · 월별 그룹 분리 · 3개 시드로 반복한 15개 외부 폴드 평균</p></div>
-      <dl class="byline"><dt>맡은 일</dt><dd>평가 기준 설정 · 오분류와 임계값 분석</dd><dt>분야·기술</dt><dd>Python · XGBoost · scikit-learn</dd></dl>
+      <p class="kicker">제조 <mark>데이터 분석</mark> · <mark class="value">2026.09</mark></p>
+      <h1><mark>공작기계 진동 분석</mark></h1><p class="lead"><mark>공작기계</mark>의 진동 신호로 정상과 불량을 구분하고, 불량을 놓치는 비율과 오탐을 함께 살폈습니다.</p>
+      <div class="finding"><h2><mark>평균 불량 검출 재현율 91.5%</mark></h2><p><mark>XGBoost</mark> · 월별 그룹 분리 · <mark class="value">3개</mark> 시드로 반복한 <mark class="value">15개</mark> 외부 폴드 평균</p></div>
+      <dl class="byline"><dt>맡은 일</dt><dd>평가 기준 설정 · <mark>오분류</mark>와 <mark>임계값 분석</mark></dd><dt>분야·기술</dt><dd><mark>Python</mark> · <mark>XGBoost</mark> · <mark>scikit-learn</mark></dd></dl>
     </div></header>
 <section class="project-section"><div class="container">
       <h2>불량을 정상으로 놓치지 않으려면?</h2>
-      <p class="section-intro">OK 191건, NG 53건의 불균형 데이터에서는 정확도가 높아도 False Negative가 남을 수 있었습니다.</p></div></section>
+      <p class="section-intro">OK <mark class="value">191건</mark>, NG <mark class="value">53건</mark>의 불균형 데이터에서는 정확도가 높아도 <mark>False Negative</mark>가 남을 수 있었습니다.</p></div></section>
 
 <section class="project-section"><div class="container">
       <h2>접근과 판단</h2>
-      <p class="section-intro">NG 누락 위험이 더 크다고 보고 Accuracy보다 NG Recall을 우선했습니다. Precision 변화와 함께 임계값을 조정했습니다.</p><div class="flow flow-five" aria-label="분류 과정"><div class="flow-step"><b>01</b><span>데이터 구조화</span></div><div class="flow-step"><b>02</b><span>특징 설계</span></div><div class="flow-step"><b>03</b><span>XGBoost</span></div><div class="flow-step"><b>04</b><span>NG 중심 평가</span></div><div class="flow-step"><b>05</b><span>임계값 조정</span></div></div><div class="stat-grid"><div class="stat-box"><strong>244</strong><span>고유 RAW 파일</span></div><div class="stat-box"><strong>191</strong><span>OK</span></div><div class="stat-box"><strong>53</strong><span>NG</span></div><div class="stat-box"><strong>25.6kHz</strong><span>샘플링 주파수</span></div></div>
-      <div class="decision-list"><article><span>모델 선택</span><h3>설계한 진동 특징의 비선형 관계를 XGBoost로 분류했습니다.</h3><p>Recall, Precision, F1, F2, PR-AUC와 ROC-AUC를 함께 확인했습니다.</p></article><article><span>임계값 결정</span><h3>NG 탐지 증가와 오탐 변화를 함께 비교했습니다.</h3><p>내부 OOF에서 F2를 최대화하는 임계값을 각 외부 fold마다 선택했습니다. 별도의 분석에서는 임계값 0.17을 운영 후보로 검토했습니다.</p></article></div></div></section>
+      <p class="section-intro">NG 누락 위험이 더 크다고 보고 <mark>Accuracy</mark>보다 <mark>NG Recall</mark>을 우선했습니다. <mark>Precision</mark> 변화와 함께 임계값을 조정했습니다.</p><div class="flow flow-five" aria-label="분류 과정"><div class="flow-step"><b><mark class="value">01</mark></b><span>데이터 구조화</span></div><div class="flow-step"><b><mark class="value">02</mark></b><span>특징 설계</span></div><div class="flow-step"><b><mark class="value">03</mark></b><span><mark>XGBoost</mark></span></div><div class="flow-step"><b><mark class="value">04</mark></b><span>NG 중심 평가</span></div><div class="flow-step"><b><mark class="value">05</mark></b><span><mark>임계값 조정</mark></span></div></div><div class="stat-grid"><div class="stat-box"><strong><mark class="value">244</mark></strong><span>고유 RAW 파일</span></div><div class="stat-box"><strong><mark class="value">191</mark></strong><span>OK</span></div><div class="stat-box"><strong><mark class="value">53</mark></strong><span>NG</span></div><div class="stat-box"><strong><mark class="value">25.6kHz</mark></strong><span>샘플링 주파수</span></div></div>
+      <div class="decision-list"><article><span>모델 선택</span><h3>설계한 진동 특징의 비선형 관계를 <mark>XGBoost</mark>로 분류했습니다.</h3><p><mark>Recall</mark>, <mark>Precision</mark>, <mark class="value">F1</mark>, <mark class="value">F2</mark>, <mark>PR-AUC</mark>와 <mark>ROC-AUC</mark>를 함께 확인했습니다.</p></article><article><span>임계값 결정</span><h3>NG 탐지 증가와 오탐 변화를 함께 비교했습니다.</h3><p>내부 OOF에서 <mark class="value">F2</mark>를 최대화하는 임계값을 각 외부 fold마다 선택했습니다. 별도의 분석에서는 임계값 <mark class="value">0.17</mark>을 운영 후보로 검토했습니다.</p></article></div></div></section>
 
 <section class="project-section"><div class="container">
       <h2>직접 기여</h2>
-      <p class="section-intro">불량품을 정상으로 분류한 사례를 확인하고 <mark>재현율과 정밀도</mark>를 함께 평가했습니다.</p><div class="mechanism-list contribution-detail"><div><span>01 · 데이터</span><p>244개 RAW 파일의 진동 데이터를 OK·NG 기준으로 구조화했습니다.</p></div><div><span>02 · 모델링</span><p>진동 신호에서 추출한 특징으로 XGBoost 분류 모델을 평가했습니다.</p></div><div><span>03 · 평가</span><p>월별 그룹을 분리한 중첩 교차검증과 별도의 운영 임계값 분석을 수행했습니다.</p></div></div></div></section>
+      <p class="section-intro">불량품을 정상으로 분류한 사례를 확인하고 <mark>재현율과 정밀도</mark>를 함께 평가했습니다.</p><div class="mechanism-list contribution-detail"><div><span><mark class="value">01</mark> · 데이터</span><p><mark class="value">244개</mark> RAW 파일의 <mark>진동 데이터</mark>를 OK·NG 기준으로 구조화했습니다.</p></div><div><span><mark class="value">02</mark> · 모델링</span><p>진동 신호에서 추출한 특징으로 <mark>XGBoost</mark> 분류 모델을 평가했습니다.</p></div><div><span><mark class="value">03</mark> · 평가</span><p>월별 그룹을 분리한 중첩 <mark>교차검증</mark>과 별도의 운영 <mark>임계값 분석</mark>을 수행했습니다.</p></div></div></div></section>
 
 <section class="project-section result-section"><div class="container">
       <h2>결과 · 평가 기준</h2>
-      <p class="qual-result">NG Recall 91.5% · NG Precision 75.9%</p><p>두 수치는 월별 그룹을 분리한 5-fold 교차검증을 시드 42·43·44로 반복한 <b>15개 외부 fold 평균</b>입니다. 각 fold의 분류 임계값은 내부 OOF에서 F2를 최대화하도록 선택했습니다.</p><div class="stat-grid"><div class="stat-box"><strong>0.915 ± 0.066</strong><span>NG Recall · 15-fold 평균 ± 표준편차</span></div><div class="stat-box"><strong>0.759 ± 0.112</strong><span>NG Precision · 15-fold 평균 ± 표준편차</span></div><div class="stat-box"><strong>0.930 ± 0.043</strong><span>PR-AUC · 15-fold 평균</span></div><div class="stat-box"><strong>0.976 ± 0.010</strong><span>ROC-AUC · 15-fold 평균</span></div></div><h3>고유 RAW 파일 단위 혼동행렬</h3><p>아래 표는 3개 시드의 외부 OOF 예측에 다수결을 적용한 244개 파일의 집계입니다. 이 표에서 계산한 Recall은 <b>49/53 = 0.925</b>, Precision은 <b>49/65 = 0.754</b>입니다. fold별 비율을 평균한 위 수치와 집계 방식이 다릅니다.</p><div class="table-wrap"><table><caption>시드 3개 외부 OOF 예측 다수결 결과 · RAW 244개</caption><thead><tr><th scope="col">실제 / 예측</th><th scope="col">예측 OK</th><th scope="col">예측 NG</th></tr></thead><tbody><tr><th scope="row">실제 OK</th><td>175</td><td>16</td></tr><tr class="em-row"><th scope="row">실제 NG</th><td>4</td><td>49</td></tr></tbody></table></div>
-      <figure class="research-figure"><img src="../assets/research/manufacturing-oof-confusion.png" alt="원본 실험의 다수결 OOF 혼동행렬: TN 175, FP 16, FN 4, TP 49" loading="lazy"><figcaption>원본 실험 산출물 · 3개 시드 외부 OOF 예측 다수결</figcaption></figure><p class="result-scope"><b>임계값 구분</b> — 0.17은 별도 OOF 분석에서 제안한 운영 권장값입니다. 위 혼동행렬에 단일 임계값 0.17을 적용한 결과가 아닙니다. 결과 범위는 교내 분석 프로젝트의 데이터로 한정했습니다.</p></div></section>
+      <p class="qual-result"><mark>NG Recall</mark> <mark class="value">91.5%</mark> · <mark>NG Precision</mark> <mark class="value">75.9%</mark></p><p>두 수치는 월별 그룹을 분리한 <mark class="value">5-fold</mark> <mark>교차검증</mark>을 시드 <mark class="value">42</mark>·<mark class="value">43</mark>·<mark class="value">44</mark>로 반복한 <b><mark class="value">15개 외부 fold 평균</mark></b>입니다. 각 fold의 분류 임계값은 내부 OOF에서 <mark class="value">F2</mark>를 최대화하도록 선택했습니다.</p><div class="stat-grid"><div class="stat-box"><strong><mark class="value">0.915 ± 0.066</mark></strong><span><mark>NG Recall</mark> · <mark class="value">15-fold</mark> 평균 ± 표준편차</span></div><div class="stat-box"><strong><mark class="value">0.759 ± 0.112</mark></strong><span><mark>NG Precision</mark> · <mark class="value">15-fold</mark> 평균 ± 표준편차</span></div><div class="stat-box"><strong><mark class="value">0.930 ± 0.043</mark></strong><span><mark>PR-AUC</mark> · <mark class="value">15-fold</mark> 평균</span></div><div class="stat-box"><strong><mark class="value">0.976 ± 0.010</mark></strong><span><mark>ROC-AUC</mark> · <mark class="value">15-fold</mark> 평균</span></div></div><h3>고유 RAW 파일 단위 혼동행렬</h3><p>아래 표는 <mark class="value">3개</mark> 시드의 외부 OOF 예측에 다수결을 적용한 <mark class="value">244개</mark> 파일의 집계입니다. 이 표에서 계산한 <mark>Recall</mark>은 <b><mark class="value">49/53 = 0.925</mark></b>, <mark>Precision</mark>은 <b><mark class="value">49/65 = 0.754</mark></b>입니다. fold별 비율을 평균한 위 수치와 집계 방식이 다릅니다.</p><div class="table-wrap"><table><caption>시드 <mark class="value">3개</mark> 외부 OOF 예측 다수결 결과 · RAW <mark class="value">244개</mark></caption><thead><tr><th scope="col">실제 / 예측</th><th scope="col">예측 OK</th><th scope="col">예측 NG</th></tr></thead><tbody><tr><th scope="row">실제 OK</th><td><mark class="value">175</mark></td><td><mark class="value">16</mark></td></tr><tr class="em-row"><th scope="row">실제 NG</th><td><mark class="value">4</mark></td><td><mark class="value">49</mark></td></tr></tbody></table></div>
+      <figure class="research-figure"><img src="../assets/research/manufacturing-oof-confusion.png" alt="원본 실험의 다수결 OOF 혼동행렬: TN 175, FP 16, FN 4, TP 49" loading="lazy"><figcaption>원본 실험 산출물 · <mark class="value">3개</mark> 시드 외부 OOF 예측 다수결</figcaption></figure><p class="result-scope"><b><mark>임계값 구분</mark></b> — <mark class="value">0.17</mark>은 별도 OOF 분석에서 제안한 운영 권장값입니다. 위 혼동행렬에 단일 임계값 <mark class="value">0.17</mark>을 적용한 결과가 아닙니다. 결과 범위는 교내 분석 프로젝트의 데이터로 한정했습니다.</p></div></section>
 <section class="project-section"><div class="container">
       <h2>진동 특징과 PR 분석</h2>
       <div class="research-grid">
-      <figure class="research-figure"><img src="../assets/research/manufacturing-feature-mi.png" alt="최종 선택된 진동 특징의 상위 상호정보량" loading="lazy"><figcaption>원본 선택 특징 CSV의 상호정보량 상위 10개 · 전체 데이터 재적합 참고값이며 모델 중요도는 아닙니다.</figcaption></figure>
-      <figure class="research-figure"><img src="../assets/research/manufacturing-oof-pr.png" alt="고유 RAW 파일 단위 OOF 예측 확률의 Precision Recall 곡선" loading="lazy"><figcaption>원본 RAW 단위 OOF 확률로 재작성한 PR Curve · 위 15-fold 평균 PR-AUC와 산출 단위가 다릅니다.</figcaption></figure></div></div></section>
+      <figure class="research-figure"><img src="../assets/research/manufacturing-feature-mi.png" alt="최종 선택된 진동 특징의 상위 상호정보량" loading="lazy"><figcaption>원본 선택 특징 CSV의 상호정보량 상위 <mark class="value">10개</mark> · 전체 데이터 재적합 참고값이며 모델 중요도는 아닙니다.</figcaption></figure>
+      <figure class="research-figure"><img src="../assets/research/manufacturing-oof-pr.png" alt="고유 RAW 파일 단위 OOF 예측 확률의 Precision Recall 곡선" loading="lazy"><figcaption>원본 RAW 단위 OOF 확률로 재작성한 <mark>PR Curve</mark> · 위 <mark class="value">15-fold</mark> 평균 <mark>PR-AUC</mark>와 산출 단위가 다릅니다.</figcaption></figure></div></div></section>
 <section class="project-section lesson-section"><div class="container"><div class="lesson"><h2>회고</h2>
-      <strong>위험 정의 → 모델 구축 → 중요한 기준으로 평가</strong><p>중요한 오류를 먼저 정의하고 그 위험에 맞는 지표로 평가해야 좋은 모델을 선택할 수 있음을 배웠습니다.</p></div></div></section>
+      <strong><mark>위험 정의 → 모델 구축 → 중요한 기준으로 평가</mark></strong><p>중요한 오류를 먼저 정의하고 그 위험에 맞는 지표로 평가해야 좋은 모델을 선택할 수 있음을 배웠습니다.</p></div></div></section>
 
-<section class="project-section next-section"><div class="container"><a class="next-project" href="ro-optimization.html"><div><small>다음 프로젝트</small><h3>수처리 설비 세정 일정 최적화</h3></div><span aria-hidden="true">→</span></a></div></section>
+<section class="project-section next-section"><div class="container"><a class="next-project" href="ro-optimization.html"><div><small>다음 프로젝트</small><h3><mark>수처리 설비 세정 일정 최적화</mark></h3></div><span aria-hidden="true">→</span></a></div></section>
   </main>
-  <footer class="footer"><div class="container"><span>© 2026 Jinwoo Kim</span><a href="#top">맨 위로 ↑</a></div></footer>
+  <footer class="footer"><div class="container"><span>© <mark class="value">2026</mark> Jinwoo Kim</span><a href="#top">맨 위로 ↑</a></div></footer>
 </body>
 </html>

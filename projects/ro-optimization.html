@@ -7,7 +7,7 @@
   <meta name="description" content="미국 Purdue University에서 역삼투막(RO) 성능이 떨어질 때의 손실과 세정(CIP) 비용을 함께 고려했습니다.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css?v=20261226">
+  <link rel="stylesheet" href="/style.css?v=20261226b">
   <script defer src="/script.js?v=20261226"></script>
 </head>
 <body class="case">
@@ -25,40 +25,40 @@
   <main id="main" tabindex="-1">
     <header class="page-hero"><div class="container">
       <a href="/projects/" class="back">← 전체 프로젝트</a>
-      <p class="kicker">공정 최적화 · 2026.06 – 07</p>
-      <h1>수처리 설비 세정 일정 최적화</h1><p class="lead">미국 Purdue University에서 역삼투막(RO) 성능이 떨어질 때의 손실과 세정(CIP) 비용을 함께 고려했습니다.</p>
-      <div class="finding"><h2><mark>운전 데이터 13,104건 분석</mark></h2><p>18개월 · 10개 세정 주기 · 미국 현지 12분 영어 발표</p></div>
-      <dl class="byline"><dt>맡은 일</dt><dd>문제 정의 · 데이터 구성 · 결과 해석과 영어 발표</dd><dt>분야·기술</dt><dd>Python · Ridge · LSTM · Tabu Search</dd></dl>
+      <p class="kicker"><mark>공정 최적화</mark> · <mark class="value">2026.06 – 07</mark></p>
+      <h1><mark>수처리 설비 세정 일정 최적화</mark></h1><p class="lead">미국 <mark>Purdue University</mark>에서 <mark>역삼투막(RO)</mark> 성능이 떨어질 때의 손실과 <mark>세정(CIP) 비용</mark>을 함께 고려했습니다.</p>
+      <div class="finding"><h2><mark>운전 데이터 13,104건 분석</mark></h2><p><mark class="value">18개월</mark> · <mark class="value">10개</mark> <mark>세정 주기</mark> · 미국 현지 <mark class="value">12분</mark> <mark>영어 발표</mark></p></div>
+      <dl class="byline"><dt>맡은 일</dt><dd><mark>문제 정의</mark> · <mark>데이터 구성</mark> · <mark>결과 해석</mark>과 <mark>영어 발표</mark></dd><dt>분야·기술</dt><dd><mark>Python</mark> · <mark>Ridge</mark> · <mark>LSTM</mark> · <mark>Tabu Search</mark></dd></dl>
     </div></header>
 <section class="project-section"><div class="container">
       <h2>수처리 설비는 언제 세정해야 할까?</h2>
-      <p class="section-intro">역삼투막 공정에서 세정이 잦으면 약품비와 가동 중단이 늘고, 늦으면 막 성능 저하 손실이 커집니다. 실제 데이터에서는 세정 기준도 운전 사이클마다 달라 데이터 기반으로 적절한 시점을 판단할 필요가 있었습니다.</p></div></section>
+      <p class="section-intro"><mark>역삼투막</mark> 공정에서 세정이 잦으면 약품비와 가동 중단이 늘고, 늦으면 막 성능 저하 손실이 커집니다. 실제 데이터에서는 세정 기준도 운전 사이클마다 달라 데이터 기반으로 적절한 시점을 판단할 필요가 있었습니다.</p></div></section>
 
 <section class="project-section"><div class="container">
       <h2>접근 방법</h2>
-      <p class="section-intro">예측 결과를 운영 판단으로 연결하기 위해 공정 분석 결과를 비용 목적함수로 정식화했습니다.</p><p class="data-line"><b>데이터</b> 퍼듀대학교 여름 프로그램 팀 프로젝트에서 분석 자료로 활용한 K-water RO 공정 데이터</p><div class="flow flow-seven"><div class="flow-step"><b>01</b><span>원시 데이터</span></div><div class="flow-step"><b>02</b><span>이상치·결측치</span></div><div class="flow-step"><b>03</b><span>운전·세정 분리</span></div><div class="flow-step"><b>04</b><span>비플럭스 분석</span></div><div class="flow-step"><b>05</b><span>Ridge·LSTM</span></div><div class="flow-step"><b>06</b><span>비용 목적함수</span></div><div class="flow-step"><b>07</b><span>CIP 일정</span></div></div><div class="stat-grid"><div class="stat-box"><strong>13,104</strong><span>시간 단위 데이터</span></div><div class="stat-box"><strong>6,694</strong><span>최적화 노트북의 운전 행</span></div><div class="stat-box"><strong>10</strong><span>관측 CIP 주기</span></div><div class="stat-box"><strong>18개월</strong><span>분석 기간</span></div></div>
-      <div class="decision-list"><article><span>데이터 품질</span><h3>센서 이상과 세정 구간을 구분했습니다.</h3><p>24시간 Rolling Z-score로 스파이크를 처리하고 운전 사이클 내부만 보간한 뒤 <code>is_operating</code>을 추가했습니다.</p></article><article><span>모델 비교</span><h3>복잡도보다 제한된 데이터에서의 안정성을 봤습니다.</h3><p>자기회귀 특성을 고려해 Ridge와 LSTM 결과를 비교했습니다.</p></article><article><span>최적화</span><h3>막 성능 저하 손실과 세정 비용을 함께 반영했습니다.</h3><p>비용 목적함수를 기준으로 Greedy와 Tabu Search 시나리오를 비교했습니다.</p></article></div></div></section>
+      <p class="section-intro">예측 결과를 운영 판단으로 연결하기 위해 공정 분석 결과를 <mark>비용 목적함수</mark>로 정식화했습니다.</p><p class="data-line"><b><mark>데이터</mark></b> 퍼듀대학교 여름 프로그램 팀 프로젝트에서 분석 자료로 활용한 <mark>K-water</mark> RO <mark>공정 데이터</mark></p><div class="flow flow-seven"><div class="flow-step"><b><mark class="value">01</mark></b><span>원시 데이터</span></div><div class="flow-step"><b><mark class="value">02</mark></b><span><mark>이상치·결측치</mark></span></div><div class="flow-step"><b><mark class="value">03</mark></b><span>운전·세정 분리</span></div><div class="flow-step"><b><mark class="value">04</mark></b><span>비플럭스 분석</span></div><div class="flow-step"><b><mark class="value">05</mark></b><span><mark>Ridge</mark>·<mark>LSTM</mark></span></div><div class="flow-step"><b><mark class="value">06</mark></b><span><mark>비용 목적함수</mark></span></div><div class="flow-step"><b><mark class="value">07</mark></b><span><mark>CIP</mark> 일정</span></div></div><div class="stat-grid"><div class="stat-box"><strong><mark class="value">13,104</mark></strong><span>시간 단위 데이터</span></div><div class="stat-box"><strong><mark class="value">6,694</mark></strong><span>최적화 노트북의 운전 행</span></div><div class="stat-box"><strong><mark class="value">10</mark></strong><span>관측 <mark>CIP</mark> 주기</span></div><div class="stat-box"><strong><mark class="value">18개월</mark></strong><span>분석 기간</span></div></div>
+      <div class="decision-list"><article><span>데이터 품질</span><h3>센서 이상과 세정 구간을 구분했습니다.</h3><p><mark class="value">24시간</mark> <mark>Rolling Z-score</mark>로 스파이크를 처리하고 운전 사이클 내부만 보간한 뒤 <code>is_operating</code>을 추가했습니다.</p></article><article><span>모델 비교</span><h3>복잡도보다 제한된 데이터에서의 안정성을 봤습니다.</h3><p>자기회귀 특성을 고려해 <mark>Ridge</mark>와 <mark>LSTM</mark> 결과를 비교했습니다.</p></article><article><span>최적화</span><h3>막 성능 저하 손실과 <mark>세정 비용</mark>을 함께 반영했습니다.</h3><p><mark>비용 목적함수</mark>를 기준으로 <mark>Greedy</mark>와 <mark>Tabu Search</mark> 시나리오를 비교했습니다.</p></article></div></div></section>
 
 <section class="project-section"><div class="container">
       <h2>직접 역할</h2>
-      <div class="scope-note"><b>팀 프로젝트 범위</b><p>팀은 전처리, 모델 비교, 비용 목적함수와 CIP 일정 탐색을 수행했습니다.</p></div><div class="mechanism-list contribution-detail"><div><span>01 · 문제 정의</span><p>Introduction과 Motivation을 구성하고 비플럭스 감소와 CIP 비용의 상충관계를 최적화 문제로 정리했습니다.</p></div><div><span>02 · 데이터</span><p>Problem Formulation과 Dataset을 맡아 공정변수, 운전·세정 구간과 분석 범위를 설명했습니다.</p></div><div><span>03 · 결과 해석</span><p>모델과 최적화 결과를 데이터 규모, 자기회귀 특성, 비용 균형의 관점에서 해석했습니다.</p></div><div><span>04 · 커뮤니케이션</span><p>연구 배경과 결과를 그래프로 구성해 <mark>미국 현지에서 12분간 영어로 발표</mark>했습니다.</p></div></div></div></section>
+      <div class="scope-note"><b><mark>팀 프로젝트 범위</mark></b><p>팀은 전처리, 모델 비교, <mark>비용 목적함수</mark>와 <mark>CIP</mark> 일정 탐색을 수행했습니다.</p></div><div class="mechanism-list contribution-detail"><div><span><mark class="value">01</mark> · <mark>문제 정의</mark></span><p>Introduction과 Motivation을 구성하고 비플럭스 감소와 <mark>CIP</mark> 비용의 상충관계를 최적화 문제로 정리했습니다.</p></div><div><span><mark class="value">02</mark> · 데이터</span><p>Problem Formulation과 Dataset을 맡아 공정변수, 운전·세정 구간과 분석 범위를 설명했습니다.</p></div><div><span><mark class="value">03</mark> · <mark>결과 해석</mark></span><p>모델과 최적화 결과를 데이터 규모, 자기회귀 특성, 비용 균형의 관점에서 해석했습니다.</p></div><div><span><mark class="value">04</mark> · 커뮤니케이션</span><p>연구 배경과 결과를 그래프로 구성해 <mark>미국 현지에서 12분간 영어로 발표</mark>했습니다.</p></div></div></div></section>
 
 <section class="project-section result-section"><div class="container">
       <h2>결과 · 비교 조건</h2>
-      <p class="qual-result">λ=5에서 Tabu Search의 모의 비용률이 Greedy 대비 65.97% 낮았습니다.</p><p>팀의 최적화 실험에서 동일한 CIP 페널티 λ=5를 적용한 <b>Greedy 고정 임계값 비용률 0.19253</b>과 <b>Tabu 적응 임계값 14개 시드 평균 비용률 0.06552</b>를 비교했습니다. 개선율은 (0.19253 − 0.06552) / 0.19253 × 100입니다.</p><div class="stat-grid"><div class="stat-box"><strong>0.19253</strong><span>Greedy · λ=5 비용률</span></div><div class="stat-box"><strong>0.06552</strong><span>Tabu · λ=5 · 14시드 평균</span></div><div class="stat-box"><strong>65.97%</strong><span>같은 목적함수 기준 상대 감소</span></div></div><p class="result-meaning">목적함수는 (누적 막 성능 저하 손실 + λ × CIP 횟수) / 운전 시간입니다. 손실은 각 세정 사이클 시작 비플럭스와 관측 비플럭스의 차이 중 양의 값만 합산했습니다. λ는 세정 페널티 가중치이며 실제 화폐 비용으로 보정된 값은 아닙니다.</p>
-      <figure class="research-figure research-figure-wide"><img src="../assets/research/ro-cost-search.png" alt="원본 최적화 노트북의 Greedy 및 Tabu 비용률 비교와 탐색 수렴 곡선" loading="lazy"><figcaption>원본 최적화 노트북 출력 · Greedy와 Tabu 비용률 비교 및 탐색 수렴. 임계값은 관측 비플럭스 범위 안에서 탐색했습니다.</figcaption></figure><p class="result-scope"><b>실험 범위</b> · 운전 사이클 1–10의 6,694개 행을 사용한 모의 최적화입니다. Greedy 간격 0.01, Tabu 간격 0.08·tenure 8·최대 300회 탐색 설정입니다. 65.97%는 실제 세정 일정이나 현장 비용의 개선율이 아닙니다. λ 범위별 CIP 횟수 변화는 이 비교와 별개입니다.</p></div></section>
+      <p class="qual-result"><mark class="value">λ=5</mark>에서 <mark>Tabu Search</mark>의 <mark>모의 비용률</mark>이 <mark>Greedy</mark> 대비 <mark class="value">65.97%</mark> 낮았습니다.</p><p>팀의 최적화 실험에서 동일한 <mark>CIP</mark> 페널티 <mark class="value">λ=5</mark>를 적용한 <b><mark class="value">Greedy 고정 임계값 비용률 0.19253</mark></b>과 <b><mark class="value">Tabu 적응 임계값 14개 시드 평균 비용률 0.06552</mark></b>를 비교했습니다. 개선율은 (<mark class="value">0.19253 − 0.06552</mark>) / <mark class="value">0.19253</mark> × <mark class="value">100</mark>입니다.</p><div class="stat-grid"><div class="stat-box"><strong><mark class="value">0.19253</mark></strong><span><mark>Greedy</mark> · <mark class="value">λ=5</mark> 비용률</span></div><div class="stat-box"><strong><mark class="value">0.06552</mark></strong><span>Tabu · <mark class="value">λ=5</mark> · <mark class="value">14</mark>시드 평균</span></div><div class="stat-box"><strong><mark class="value">65.97%</mark></strong><span>같은 목적함수 기준 상대 감소</span></div></div><p class="result-meaning">목적함수는 (누적 막 성능 저하 손실 + λ × <mark>CIP</mark> 횟수) / 운전 시간입니다. 손실은 각 세정 사이클 시작 비플럭스와 관측 비플럭스의 차이 중 양의 값만 합산했습니다. λ는 세정 페널티 가중치이며 실제 화폐 비용으로 보정된 값은 아닙니다.</p>
+      <figure class="research-figure research-figure-wide"><img src="../assets/research/ro-cost-search.png" alt="원본 최적화 노트북의 Greedy 및 Tabu 비용률 비교와 탐색 수렴 곡선" loading="lazy"><figcaption>원본 최적화 노트북 출력 · <mark>Greedy</mark>와 Tabu 비용률 비교 및 탐색 수렴. 임계값은 관측 비플럭스 범위 안에서 탐색했습니다.</figcaption></figure><p class="result-scope"><b><mark>실험 범위</mark></b> · 운전 사이클 <mark class="value">1–10</mark>의 <mark class="value">6,694개</mark> 행을 사용한 모의 최적화입니다. <mark>Greedy</mark> 간격 <mark class="value">0.01</mark>, Tabu 간격 <mark class="value">0.08</mark>·tenure <mark class="value">8</mark>·최대 <mark class="value">300회</mark> 탐색 설정입니다. <mark class="value">65.97%</mark>는 실제 세정 일정이나 현장 비용의 개선율이 아닙니다. λ 범위별 <mark>CIP</mark> 횟수 변화는 이 비교와 별개입니다.</p></div></section>
 <section class="project-section"><div class="container">
       <h2>예측 결과</h2>
       
-      <figure class="research-figure research-figure-wide"><img src="../assets/research/ro-prediction.png" alt="원본 팀 저장소의 비플럭스 관측값과 Ridge 및 LSTM 예측 비교 그래프" loading="lazy"><figcaption>팀 저장소 ML/plots 원본 · 테스트 사이클 9–10의 비플럭스 관측값과 Ridge·LSTM 예측. 이 예측 그래프는 위 최적화 개선율을 직접 증명하는 자료가 아닙니다.</figcaption></figure><p class="result-scope"></p></div></section>
+      <figure class="research-figure research-figure-wide"><img src="../assets/research/ro-prediction.png" alt="원본 팀 저장소의 비플럭스 관측값과 Ridge 및 LSTM 예측 비교 그래프" loading="lazy"><figcaption>팀 저장소 ML/plots 원본 · 테스트 사이클 <mark class="value">9–10</mark>의 비플럭스 관측값과 <mark>Ridge</mark>·<mark>LSTM</mark> 예측. 이 예측 그래프는 위 최적화 개선율을 직접 증명하는 자료가 아닙니다.</figcaption></figure><p class="result-scope"></p></div></section>
 <section class="project-section lesson-section"><div class="container"><div class="lesson"><h2>배운 점</h2>
-      <strong>분석 → 정식화 → 최적화 → 의사결정</strong><p>예측 정확도가 높은 모델만으로는 운영안을 만들기 어렵고, 결과를 비용 구조와 제약조건에 연결해야 실제 판단으로 이어진다는 점을 배웠습니다.</p></div></div></section>
+      <strong><mark>분석 → 정식화 → 최적화 → 의사결정</mark></strong><p>예측 정확도가 높은 모델만으로는 운영안을 만들기 어렵고, 결과를 비용 구조와 제약조건에 연결해야 실제 판단으로 이어진다는 점을 배웠습니다.</p></div></div></section>
 <section class="project-section"><div class="container">
       <h2>원본 자료</h2>
       <p><a href="https://github.com/Purdue2026/CIP" target="_blank" rel="noopener noreferrer">팀 프로젝트 코드 ↗</a></p></div></section>
 
-<section class="project-section next-section"><div class="container"><a class="next-project" href="safety-doc-validator.html"><div><small>다음 프로젝트</small><h3>산업안전 문서 자동 검증</h3></div><span aria-hidden="true">→</span></a></div></section>
+<section class="project-section next-section"><div class="container"><a class="next-project" href="safety-doc-validator.html"><div><small>다음 프로젝트</small><h3><mark>산업안전 문서 자동 검증</mark></h3></div><span aria-hidden="true">→</span></a></div></section>
   </main>
-  <footer class="footer"><div class="container"><span>© 2026 Jinwoo Kim</span><a href="#top">맨 위로 ↑</a></div></footer>
+  <footer class="footer"><div class="container"><span>© <mark class="value">2026</mark> Jinwoo Kim</span><a href="#top">맨 위로 ↑</a></div></footer>
 </body>
 </html>

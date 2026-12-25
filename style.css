@@ -21,7 +21,7 @@ h3 {font-weight:720}
 a {color:inherit;text-decoration:none}
 p {color:var(--copy)}
 strong,b {font-weight:720;color:var(--ink)}
-mark {background:transparent;color:var(--ink);font-weight:730;box-shadow:inset 0 -.46em var(--mint);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark {background:transparent;color:inherit;font-weight:800;box-shadow:inset 0 -.5em #b3f2d8;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 button {cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;border:0;background:transparent}
 :focus-visible {outline:3px solid var(--green);outline-offset:4px}
 main:focus {outline:none}
@@ -48,7 +48,7 @@ img {display:block;max-width:100%;height:auto}
 .eyebrow {display:flex;align-items:center;gap:10px;font-family:Arial,sans-serif}
 .eyebrow span {color:#8daaa0;font-weight:400}
 .hero h1 {font-size:clamp(45px,4.55vw,67px);line-height:1.23;font-weight:800;letter-spacing:-.057em;margin:17px 0 19px}
-.hero mark {font-weight:inherit;box-shadow:inset 0 -.34em #93ebc6}
+.hero mark {font-weight:800;box-shadow:inset 0 -.34em #93ebc6}
 .summary {font-size:clamp(16px,1.35vw,19px);font-weight:450;line-height:1.68;letter-spacing:-.028em}
 .hero-links {gap:30px;margin-top:31px}
 .more,.primary {gap:10px;font-size:15px;font-weight:660;min-height:38px;width:fit-content}
@@ -318,3 +318,18 @@ thead {background:var(--paper)}
   .hero h1 {font-size:32px}
   .portrait {width:130px}
 }
+
+
+/* Emphasis is inline so the marker follows each line of text. */
+mark.value {font-weight:800;box-shadow:inset 0 -.54em #9decc7;font-variant-numeric:tabular-nums}
+.feature-art strong mark {box-shadow:inset 0 -.34em #9decc7}
+.manufacturing-xgb .feature-art strong mark {box-shadow:inset 0 -.34em #c7c3fa}
+.ro-optimization .feature-art strong mark {box-shadow:inset 0 -.34em #b4d9fa}
+.contact-list mark {min-width:0;overflow-wrap:anywhere}
+.certificate-section {margin-top:54px}
+.certificate-section>h2 {margin-bottom:8px}
+.training-note {color:var(--dim);font-size:14px;margin-bottom:22px}
+.training-list {margin:0;padding-left:1.15em;font-size:16px;line-height:1.85;color:var(--copy)}
+@media print {mark {print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.event>span>mark {align-self:flex-start}
