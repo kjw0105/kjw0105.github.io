@@ -1,37 +1,50 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" id="top">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>온라인 여성혐오 담론 구조 분석 | JINWOO KIM</title>
-  <meta name="description" content="2018–2025년 온라인 텍스트를 구조적 토픽 모델로 분석해 젠더 담론의 주제 구조와 플랫폼별 차이를 살펴본 프로젝트.">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=20261213c">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>온라인 여성혐오 담론 분석 | 김진우</title>
+  <meta name="description" content="게시물과 댓글을 하나의 분석 단위로 묶어 온라인 담론의 주제를 분류하고 시기와 플랫폼에 따른 차이를 분석했습니다.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=20261226">
+  <script defer src="/script.js?v=20261226"></script>
 </head>
-<body>
+<body class="case">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <nav class="nav" aria-label="주요 메뉴"><div class="container nav-inner"><a class="brand" href="/"><span class="brand-mark">JK</span><span>JINWOO KIM</span></a><button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button><div class="nav-links" id="primary-navigation"><a href="/#about">소개</a><a href="/#projects">프로젝트</a><a href="/#experience">경험</a><a href="/activities/">활동</a><a href="/#contact">연락처</a></div></div></nav>
-
+  <nav class="nav" aria-label="주요 메뉴">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="김진우 홈"><span class="brand-mark">JK</span> Jinwoo Kim</a>
+      <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="/#projects">프로젝트</a><a href="/#about">소개</a><a href="/#experience">경험</a><a href="/activities/">활동</a><a href="/#contact">연락처</a>
+        <a class="github" href="https://github.com/kjw0105" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </nav>
   <main id="main" tabindex="-1">
     <header class="page-hero"><div class="container">
-      <div class="kicker">프로젝트 07</div>
-      <h1>온라인 여성혐오 담론 구조 분석</h1>
-      <p class="lead">‘설거지’와 ‘퐁퐁’을 중심으로 대규모 온라인 텍스트의 주제 구조와 시기·플랫폼별 차이를 분석한 정치사회 데이터 연구.</p>
-      <div class="page-meta"><span class="meta-pill">2026.01–06</span><span class="meta-pill">공동 연구</span><span class="meta-pill">텍스트 마이닝</span><span class="meta-pill">구조적 토픽 모델</span></div>
-      <dl class="hero-brief"><div><dt>성격</dt><dd>교수 연구 참여·사회과학 데이터 분석</dd></div><div><dt>맥락</dt><dd>온라인 젠더 담론 공동 연구</dd></div><div><dt>단계</dt><dd>연구 분석</dd></div><div><dt>직접 역할</dt><dd>수집 환경 조사·분류 기준·STM 실험·문서화</dd></div></dl>
+      <a href="/projects/" class="back">← 전체 프로젝트</a>
+      <p class="kicker">텍스트 분석 · 2026.01 – 06</p>
+      <h1>온라인 여성혐오 담론 분석</h1><p class="lead">게시물과 댓글을 하나의 분석 단위로 묶어 온라인 담론의 주제를 분류하고 시기와 플랫폼에 따른 차이를 분석했습니다.</p>
+      <div class="finding"><h2><mark>정제 문서 99,842건 분석</mark></h2><p>2018–2025 게시 자료 · 4개 플랫폼 · 공동 연구</p></div>
+      <dl class="byline"><dt>맡은 일</dt><dd>수집 환경 조사 · 분류 기준 · STM 실험과 문서화</dd><dt>분야·기술</dt><dd>Python · Kiwi · STM</dd></dl>
     </div></header>
-
-    <section class="project-section"><div class="container">
-      <h2>문제</h2>
+<section class="project-section"><div class="container">
+      <h2>같은 단어가 다른 의미로 쓰일 때</h2>
+      
       <p class="section-intro">같은 표현도 여성 비하, 밈, 일상어, 정치·주식 은어처럼 다른 맥락에서 사용됩니다. 단순 키워드 빈도만으로는 온라인 담론의 성격과 변화 과정을 구분하기 어려웠습니다.</p>
-      <aside class="core-question"><span>핵심 질문</span><p>온라인 젠더 담론은 어떤 주제로 구성되며, 시기와 플랫폼에 따라 어떻게 달라지는가?</p></aside>
+      
     </div></section>
+
 
     <section class="project-section"><div class="container">
       <h2>접근과 판단</h2>
+      
       <p class="section-intro">게시물과 댓글을 문서 단위로 재구성하고, Kiwi 전처리와 STM을 사용해 맥락별 주제와 플랫폼 차이를 비교했습니다.</p>
       <div class="flow flow-seven" aria-label="온라인 젠더 담론 분석 흐름"><div class="flow-step"><b>01</b><span>플랫폼 선정</span></div><div class="flow-step"><b>02</b><span>게시물·댓글 수집</span></div><div class="flow-step"><b>03</b><span>문서 단위 재구성</span></div><div class="flow-step"><b>04</b><span>형태소 전처리</span></div><div class="flow-step"><b>05</b><span>K 후보 진단</span></div><div class="flow-step"><b>06</b><span>STM 학습</span></div><div class="flow-step"><b>07</b><span>시기·플랫폼 해석</span></div></div>
       <p class="data-line"><b>분석 범위</b> DCinside · MLBPark · FMkorea · YouTube / 2018–2025</p>
+      
       <div class="decision-list">
         <article><span>01 · 문서화</span><h3>게시글 하나를 하나의 분석 문서로 재구성했습니다.</h3><p>본문과 댓글을 합쳐 보존하되 게시·댓글 물량은 별도로 집계해, 댓글이 많은 게시글의 본문이 반복되며 토픽을 과도하게 좌우하는 문제를 줄였습니다.</p></article>
         <article><span>02 · 전처리</span><h3>Kiwi로 내용어를 추출하고 플랫폼 정형구를 제거했습니다.</h3><p>인터페이스 문구가 독립 토픽을 만드는지 확인해 분석 입력을 정제했습니다.</p></article>
@@ -39,15 +52,19 @@
       </div>
     </div></section>
 
+
     <section class="project-section"><div class="container">
       <h2>직접 기여</h2>
+      
       <div class="scope-note"><b>공동 연구 범위</b><p>팀에서는 플랫폼 데이터 수집과 전처리, STM 재학습, 토픽·클러스터 해석, 국·영문 보고서 작성을 함께 진행했습니다.</p></div>
       <p class="section-intro">이 중 제가 직접 담당한 부분은 다음과 같습니다.</p>
       <div class="mechanism-list contribution-detail"><div><span>01 · 수집 설계</span><p>네이버 뉴스와 YouTube의 데이터 수집 환경을 조사하고, YouTube Data API를 이용한 영상·댓글 수집 방식과 FMKorea·팟캐스트 데이터의 수집 가능성을 검토했습니다.</p></div><div><span>02 · 연구 환경</span><p>공유 자료를 분석 서버로 옮기고, 팀원이 VS Code Remote SSH로 작업할 수 있도록 접속·폴더 사용 절차를 문서화했습니다.</p></div><div><span>03 · 분류 기준</span><p>텍스트를 <b>misogyny / derivation / no</b>로 구분하는 판단 기준과 우선순위를 정리해 라벨링 논의의 기준안을 만들었습니다.</p></div><div><span>04 · 분석·문서화</span><p>형태소 정제 데이터와 토픽 표를 만들고, STM의 K 후보 실험과 결과 보고서·코드 가이드를 작성했습니다. 팀원과 전처리 코드를 비교하며 중복 제거 방식의 차이도 점검했습니다.</p></div></div>
     </div></section>
 
+
     <section class="project-section result-section"><div class="container">
       <h2>결과</h2>
+      
       <p class="qual-result">정제 문서 99,842건 분석, 혐오 클러스터 비중 ‘설거지’ 60.4%·‘퐁퐁’ 68.8%</p>
       <div class="stat-grid"><div class="stat-box"><strong>61,494</strong><span>‘설거지’ 분석 문서</span></div><div class="stat-box"><strong>38,348</strong><span>‘퐁퐁’ 분석 문서</span></div><div class="stat-box"><strong>60.4%</strong><span>‘설거지’ 혐오 클러스터</span></div><div class="stat-box"><strong>68.8%</strong><span>‘퐁퐁’ 혐오 클러스터</span></div></div>
       <p class="result-meaning">‘설거지’는 혐오 담론과 함께 가사·주식 등 비이념 용법이 분리된 반면, ‘퐁퐁’은 일상 용법 없이 이념·논쟁 어휘로 집중되었습니다. 이후 담론은 플랫폼 성격에 따라 혐오·정치·시장 맥락으로 다르게 나타났습니다.</p>
@@ -55,10 +72,12 @@
       <p class="result-scope"><b>해석 범위</b> — 선정한 키워드·게시판·채널과 수집 자료에 대한 분석이며, 전체 플랫폼 이용자나 사회 전체를 대표하지 않습니다.</p>
     </div></section>
 
-    <section class="project-section lesson-section"><div class="container"><div class="lesson"><h2>회고</h2><strong>수집 → 정제 → 모델링 → 맥락 검증</strong><p>사회현상을 데이터로 분석할 때는 모델을 실행하는 것만큼 분석 단위와 분류 기준을 명확히 정하는 일이 중요했습니다. 중복 문서와 플랫폼 정형구가 토픽 구조를 바꿀 수 있음을 확인하며, 정량 결과를 원문 맥락과 함께 검증하는 연구 과정을 경험했습니다.</p></div></div></section>
-    <section class="project-section next-section"><div class="container"><a class="next-project" href="autonomous-xai.html"><div><small>다음 프로젝트 · 01</small><h3>자율비행 AI 신뢰성 검증</h3></div><span>→</span></a></div></section>
-  </main><footer class="footer site-footer"><div class="container"><span>JINWOO KIM · AI / DATA / SOFTWARE</span><div><a href="mailto:woozzang2016@naver.com">이메일</a><a href="https://github.com/kjw0105" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/projects/">프로젝트 전체</a></div></div></footer>
 
-  <script src="../script.js?v=20260927"></script>
+    <section class="project-section lesson-section"><div class="container"><div class="lesson"><h2>회고</h2>
+      <strong>수집 → 정제 → 모델링 → 맥락 검증</strong><p>사회현상을 데이터로 분석할 때는 모델을 실행하는 것만큼 분석 단위와 분류 기준을 명확히 정하는 일이 중요했습니다. 중복 문서와 플랫폼 정형구가 토픽 구조를 바꿀 수 있음을 확인하며, 정량 결과를 원문 맥락과 함께 검증하는 연구 과정을 경험했습니다.</p></div></div></section>
+
+<section class="project-section next-section"><div class="container"><a class="next-project" href="defense-strategy.html"><div><small>다음 프로젝트</small><h3>국제정세 변화와 방산 시장</h3></div><span aria-hidden="true">→</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="container"><span>© 2026 Jinwoo Kim</span><a href="#top">맨 위로 ↑</a></div></footer>
 </body>
 </html>

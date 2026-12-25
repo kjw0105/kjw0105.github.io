@@ -1,25 +1,57 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="공개 저장소의 코드와 README를 바탕으로 정리한 산업안전 문서 검증 프로토타입 사례.">
-  <title>AI 기반 산업안전 문서 검증 | 김진우</title>
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=20261213c">
+  <title>산업안전 문서 자동 검증 | 김진우</title>
+  <meta name="description" content="안전 문서를 읽고 필수 항목, 기록 사이의 일관성, 상황에 따른 위험 신호를 점검하는 웹 프로토타입입니다.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=20261226">
+  <script defer src="/script.js?v=20261226"></script>
 </head>
-<body>
+<body class="case">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <nav class="nav" aria-label="주요 메뉴"><div class="container nav-inner"><a class="brand" href="/"><span class="brand-mark">JK</span><span>JINWOO KIM</span></a><button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button><div class="nav-links" id="primary-navigation"><a href="/#about">소개</a><a href="/#projects">프로젝트</a><a href="/#experience">경험</a><a href="/activities/">활동</a><a href="/#contact">연락처</a></div></div></nav>
+  <nav class="nav" aria-label="주요 메뉴">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="김진우 홈"><span class="brand-mark">JK</span> Jinwoo Kim</a>
+      <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="primary-navigation">
+        <a href="/#projects">프로젝트</a><a href="/#about">소개</a><a href="/#experience">경험</a><a href="/activities/">활동</a><a href="/#contact">연락처</a>
+        <a class="github" href="https://github.com/kjw0105" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </nav>
   <main id="main" tabindex="-1">
-    <header class="page-hero"><div class="container"><p class="kicker">프로젝트 04 · AI / SOFTWARE</p><h1>AI 기반 산업안전 문서 검증</h1><p class="lead">안전 문서에 기록된 내용의 누락, 규칙 위반, 문서 간 모순과 상황별 위험 신호를 단계적으로 검토하는 프로토타입입니다.</p><div class="page-meta"><span class="meta-pill">공개 저장소 기반 사례</span><span class="meta-pill">Next.js · TypeScript · Prisma</span></div><dl class="hero-brief"><div><dt>배경</dt><dd>건설 현장 안전 문서 검토</dd></div><div><dt>문제</dt><dd>누락·불일치·맥락상 위험</dd></div><div><dt>접근</dt><dd>규칙 검증 + AI 보조 검토</dd></div><div><dt>직접 역할</dt><dd>개인 기여도 50% · ChatGPT와 검증 방식 비교·분석</dd></div></dl></div></header>
-    <section class="project-section"><div class="container"><h2>배경과 문제</h2><p class="section-intro">안전 점검 문서의 필수 항목이 채워져 있어도 작업 조건, 위험도, 다른 문서의 기록과 모순될 수 있습니다. 프로젝트 README는 형식 검사에서 시작해 문서 간 일관성과 상황별 안전 검토까지 확장하는 문제를 제시합니다.</p></div></section>
-    <section class="project-section"><div class="container"><h2>구현 구조 · 접근 방법</h2><p class="section-intro">공개 코드에는 문서 구조 검증, 위험도 계산, 문서 간 분석, 패턴 분석, 상황별 AI 검토 모듈이 분리되어 있습니다. 규칙으로 판단할 수 있는 부분과 맥락 해석이 필요한 부분을 나눠 처리하는 구조입니다.</p><div class="flow flow-five" aria-label="검증 흐름"><div class="flow-step"><b>01</b><span>필수 필드·형식</span></div><div class="flow-step"><b>02</b><span>문서 내 규칙</span></div><div class="flow-step"><b>03</b><span>문서 간 일관성</span></div><div class="flow-step"><b>04</b><span>행동 패턴</span></div><div class="flow-step"><b>05</b><span>상황별 AI 검토</span></div></div><div class="decision-list"><article><span>판단 01</span><h3>구조화된 기준을 먼저 확인합니다.</h3><p>마스터 안전 계획과 문서 필드를 대조하고, 위험도 행렬의 계산값과 문서의 기록을 비교합니다.</p></article><article><span>판단 02</span><h3>문서 하나 밖의 맥락도 봅니다.</h3><p>동일 현장의 기록 공백, 반복 양식, 상충된 위험도처럼 여러 기록을 함께 봐야 드러나는 신호를 분석합니다.</p></article></div><div class="mechanism-list"><div><span>규칙 검증 · validator.ts</span><p>필수 입력과 문서 내 체크리스트 규칙을 검증합니다.</p></div><div><span>구조화 계획 대조 · structuredValidation.ts</span><p>마스터 안전 계획의 작업 조건, 날씨, PPE, 고소작업 기준을 문서 내용과 비교합니다.</p></div><div><span>위험도 산정 · riskMatrix.ts</span><p>작업 유형, 안전조치 위반, 서명 누락, 체크리스트 완성도에 가중치를 더해 위험점수를 계산하고 기록값과 대조합니다.</p></div><div><span>교차 문서 · crossDocumentAnalysis.ts</span><p>시간 순서, 누락, 문서 사이의 상충 신호를 분석합니다.</p></div><div><span>패턴 · patternAnalysis.ts</span><p>점검 기록에서 반복 양식과 비정상 패턴을 찾습니다.</p></div></div><p class="result-scope">API 경로에서 이 모듈을 순서대로 호출합니다. 상황별 AI 검토는 외부 모델 설정에 의존하므로 규칙 결과와 별도 단계로 구분합니다. 실제 서비스 화면의 검증 가능한 캡처는 저장소에 없습니다.</p></div></section>
-    <section class="project-section"><div class="container"><h2>직접 역할</h2><p class="section-intro">개인 기여도는 50%입니다. ChatGPT와 함께 검증 방식을 비교·분석했습니다. 본인이 직접 구현한 모듈의 범위는 확인되지 않아 개별 코드 작성 기여로 표기하지 않습니다.</p><p><a href="https://github.com/kjw0105/ai_x" target="_blank" rel="noopener noreferrer">공개 코드와 README 보기 ↗</a></p></div></section>
-    <section class="project-section result-section"><div class="container"><h2>구현 결과와 검증 범위</h2><p class="qual-result">5단계 문서 검증 흐름을 갖춘 프로토타입</p><p>저장소에는 검증 규칙 구현, 테스트 코드, 샘플 안전 계획 PDF와 테스트 자료 생성 도구가 있습니다. 이 자료는 기능의 구현 범위를 보여주지만 실제 현장 성능을 입증하지는 않습니다.</p><p class="result-scope"><b>검증 범위</b> — 실제 문서에서의 정확도, 운영 시간 절감, 현장 도입 성과는 확인되지 않아 기재하지 않았습니다.</p></div></section>
-    <section class="project-section lesson-section"><div class="container"><div class="lesson"><h2>한계와 배운 점</h2><strong>규칙 결과와 AI 판단의 근거를 분리해 보여줘야 합니다.</strong><p>실제 현장 문서에 대한 평가, 오탐·미탐 분석, 법규 인용의 최신성 검증이 다음 단계입니다. 공개 구현에서 확인되는 설계상의 학습이며 개인 경험으로 확정한 진술은 아닙니다.</p></div></div></section>
-    <section class="project-section next-section"><div class="container"><a class="next-project" href="defense-strategy.html"><div><small>다음 프로젝트 · 05</small><h3>국제정세 변화 기반 방산 시장 분석</h3></div><span>→</span></a></div></section>
-  </main><footer class="footer site-footer"><div class="container"><span>JINWOO KIM · AI / DATA / SOFTWARE</span><div><a href="mailto:woozzang2016@naver.com">이메일</a><a href="https://github.com/kjw0105" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/projects/">프로젝트 전체</a></div></div></footer>
-  <script src="../script.js?v=20261213"></script>
+    <header class="page-hero"><div class="container">
+      <a href="/projects/" class="back">← 전체 프로젝트</a>
+      <p class="kicker">서비스 개발 · 2026.02</p>
+      <h1>산업안전 문서 자동 검증</h1><p class="lead">안전 문서를 읽고 필수 항목, 기록 사이의 일관성, 상황에 따른 위험 신호를 점검하는 웹 프로토타입입니다.</p>
+      <div class="finding"><h2><mark>5단계 검증과 22개 점검 규칙</mark></h2><p>RISE AI+X 팀 프로젝트 · Next.js · TypeScript · Prisma</p></div>
+      <dl class="byline"><dt>맡은 일</dt><dd>문자 인식 기반 누락 점검 · 챗봇 및 화면 구현 참여</dd><dt>분야·기술</dt><dd>Next.js · TypeScript · Prisma</dd></dl>
+    </div></header>
+<section class="project-section"><div class="container">
+      <h2>기록이 빠졌거나 서로 다르다면?</h2>
+      <p class="section-intro">안전 점검 문서의 필수 항목이 채워져 있어도 작업 조건, 위험도, 다른 문서의 기록과 모순될 수 있습니다. 여러 기록을 함께 대조해야 발견할 수 있는 오류까지 검토 대상으로 삼았습니다.</p></div></section>
+
+    <section class="project-section"><div class="container">
+      <h2>구현 구조 · 접근 방법</h2>
+      <p class="section-intro">서비스에는 문서 구조 검증, 위험도 계산, 문서 간 분석, 패턴 분석, 상황별 AI 검토 모듈이 분리되어 있습니다. 규칙으로 판단할 수 있는 부분과 맥락 해석이 필요한 부분을 나눠 처리하는 구조입니다.</p><div class="flow flow-five" aria-label="검증 흐름"><div class="flow-step"><b>01</b><span>필수 필드·형식</span></div><div class="flow-step"><b>02</b><span>문서 내 규칙</span></div><div class="flow-step"><b>03</b><span>문서 간 일관성</span></div><div class="flow-step"><b>04</b><span>행동 패턴</span></div><div class="flow-step"><b>05</b><span>상황별 AI 검토</span></div></div>
+      <div class="decision-list"><article><span>판단 01</span><h3>구조화된 기준을 먼저 확인합니다.</h3><p>마스터 안전 계획과 문서 필드를 대조하고, 위험도 행렬의 계산값과 문서의 기록을 비교합니다.</p></article><article><span>판단 02</span><h3>문서 하나 밖의 맥락도 봅니다.</h3><p>동일 현장의 기록 공백, 반복 양식, 상충된 위험도처럼 여러 기록을 함께 봐야 드러나는 신호를 분석합니다.</p></article></div><div class="mechanism-list"><div><span>규칙 검증 · validator.ts</span><p>필수 입력과 문서 내 체크리스트 규칙을 검증합니다.</p></div><div><span>구조화 계획 대조 · structuredValidation.ts</span><p>마스터 안전 계획의 작업 조건, 날씨, PPE, 고소작업 기준을 문서 내용과 비교합니다.</p></div><div><span>위험도 산정 · riskMatrix.ts</span><p>작업 유형, 안전조치 위반, 서명 누락, 체크리스트 완성도에 가중치를 더해 위험점수를 계산하고 기록값과 대조합니다.</p></div><div><span>교차 문서 · crossDocumentAnalysis.ts</span><p>시간 순서, 누락, 문서 사이의 상충 신호를 분석합니다.</p></div><div><span>패턴 · patternAnalysis.ts</span><p>점검 기록에서 반복 양식과 비정상 패턴을 찾습니다.</p></div></div><p class="result-scope">API 경로에서 이 모듈을 순서대로 호출합니다. 상황별 AI 검토는 외부 모델 설정에 의존하므로 규칙 결과와 별도 단계로 구분합니다. </p></div></section>
+
+    <section class="project-section"><div class="container">
+      <h2>직접 역할</h2>
+      <p class="section-intro"><mark>OCR 기반 누락 점검과 문서 생성 보조, 챗봇 및 화면 구현</mark>에 참여했습니다. 규칙에 따라 확인할 항목과 AI가 맥락을 읽어야 하는 항목을 비교했습니다.</p><p><a href="https://github.com/kjw0105/ai_x" target="_blank" rel="noopener noreferrer">공개 코드와 README 보기 ↗</a></p></div></section>
+
+    <section class="project-section result-section"><div class="container">
+      <h2>구현 결과와 검증 범위</h2>
+      <p class="qual-result">22개 규칙을 바탕으로 문서를 점검하는 5단계 프로토타입</p><p>팀은 문서 누락과 불일치를 검토하는 기능을 구현했습니다. 위험도 점수와 최근 30일의 문서 기록을 함께 살펴볼 수 있습니다.</p><p class="result-scope">샘플 문서로 점검한 프로토타입입니다. 실제 현장의 정확도와 시간 절감 효과는 별도 평가가 필요합니다.</p></div></section>
+
+    <section class="project-section lesson-section"><div class="container"><div class="lesson"><h2>한계와 배운 점</h2>
+      <strong>규칙 결과와 AI 판단의 근거를 분리해 보여줘야 합니다.</strong><p>실제 현장 문서에 대한 평가, 오탐·미탐 분석, 법규 인용의 최신성 검증이 다음 단계입니다.</p></div></div></section>
+
+<section class="project-section next-section"><div class="container"><a class="next-project" href="gender-discourse-stm.html"><div><small>다음 프로젝트</small><h3>온라인 여성혐오 담론 분석</h3></div><span aria-hidden="true">→</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="container"><span>© 2026 Jinwoo Kim</span><a href="#top">맨 위로 ↑</a></div></footer>
 </body>
 </html>
